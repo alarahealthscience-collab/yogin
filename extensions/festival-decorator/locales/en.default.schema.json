@@ -1,0 +1,14 @@
+{
+  "name": "Festival Decorator",
+  "settings": {
+    "enable": "Enable decorator",
+    "festival_theme": "Festival theme",
+    "low_performance_mode": "Low performance mode",
+    "announcement_text": "Announcement text",
+    "accent_color": "Accent color",
+    "schedule_start": "Schedule start (ISO)",
+    "schedule_end": "Schedule end (ISO)",
+    "show_banner": "Show announcement banner",
+    "show_overlay": "Show visual overlay"
+  }
+}

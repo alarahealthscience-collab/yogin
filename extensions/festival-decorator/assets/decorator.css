@@ -1,0 +1,164 @@
+:root {
+  --festival-accent: #e63946;
+  --festival-banner-height: 40px;
+}
+
+.festival-decorator-active a,
+.festival-decorator-active button,
+.festival-decorator-active .btn,
+.festival-decorator-active .button,
+.festival-decorator-active .shopify-payment-button__button,
+.festival-decorator-active input[type="submit"] {
+  --color-accent: var(--festival-accent);
+  border-color: color-mix(in srgb, var(--festival-accent) 75%, #000 25%);
+}
+
+.festival-decorator-active a {
+  color: var(--festival-accent);
+}
+
+.festival-banner {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 40;
+  min-height: var(--festival-banner-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  padding: 8px 16px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: saturate(120%) blur(3px);
+}
+
+.festival-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.festival-particle {
+  position: absolute;
+  top: -10%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateZ(0);
+  animation: festival-float linear infinite;
+}
+
+@keyframes festival-float {
+  to {
+    transform: translate3d(0, 120vh, 0) rotate(300deg);
+  }
+}
+
+/* Festival themes */
+.festival-theme-valentine {
+  --festival-accent: #e85d75;
+}
+.festival-theme-valentine .festival-banner {
+  background: linear-gradient(90deg, #ff7f9f, #e85d75);
+}
+.festival-theme-valentine .festival-particle {
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 30% 30%, #ffd1dc, #e63946);
+}
+
+.festival-theme-holi {
+  --festival-accent: #8f5fe8;
+}
+.festival-theme-holi .festival-banner {
+  background: linear-gradient(90deg, #ff7eb3, #65d6ce, #ffd166);
+}
+.festival-theme-holi .festival-overlay {
+  background:
+    radial-gradient(circle at 10% 10%, rgb(255 126 179 / 12%), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgb(101 214 206 / 14%), transparent 30%),
+    radial-gradient(circle at 60% 90%, rgb(255 209 102 / 12%), transparent 30%);
+}
+.festival-theme-holi .festival-particle {
+  background: #ffd166;
+}
+
+.festival-theme-diwali {
+  --festival-accent: #d88c00;
+}
+.festival-theme-diwali .festival-banner {
+  background: linear-gradient(90deg, #7a4e00, #d88c00);
+}
+.festival-theme-diwali .festival-overlay::before,
+.festival-theme-diwali .festival-overlay::after {
+  content: '🪔';
+  position: absolute;
+  font-size: 22px;
+  bottom: 20px;
+  filter: drop-shadow(0 0 10px rgb(255 202 40 / 80%));
+}
+.festival-theme-diwali .festival-overlay::before { left: 20px; }
+.festival-theme-diwali .festival-overlay::after { right: 20px; }
+.festival-theme-diwali .festival-particle {
+  background: radial-gradient(circle, #fff3b0, #ffb703);
+}
+
+.festival-theme-christmas {
+  --festival-accent: #d7263d;
+}
+.festival-theme-christmas .festival-banner {
+  background: linear-gradient(90deg, #0b6e4f, #d7263d);
+}
+.festival-theme-christmas .festival-particle {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgb(255 255 255 / 70%);
+}
+
+.festival-theme-new_year {
+  --festival-accent: #7b2cbf;
+}
+.festival-theme-new_year .festival-banner {
+  background: linear-gradient(90deg, #22223b, #7b2cbf);
+}
+.festival-theme-new_year .festival-particle {
+  background: #f9c74f;
+  border-radius: 2px;
+}
+
+.festival-theme-independence_india {
+  --festival-accent: #138808;
+}
+.festival-theme-independence_india .festival-banner {
+  background: linear-gradient(90deg, #ff9933 0 33%, #ffffff 33% 66%, #138808 66%);
+  color: #1d1d1d;
+}
+.festival-theme-independence_india .festival-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ff9933 0 33%, #ffffff 33% 66%, #138808 66%);
+}
+.festival-theme-independence_india .festival-particle {
+  background: #138808;
+}
+
+/* Low-performance mode: visual-safe and static only */
+.festival-low-performance .festival-overlay,
+.festival-low-performance .festival-particle {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-particle {
+    animation: none;
+  }
+}
