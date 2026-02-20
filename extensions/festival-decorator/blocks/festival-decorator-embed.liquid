@@ -1,0 +1,99 @@
+{% liquid
+  assign enabled = block.settings.enable
+  assign festival_theme = block.settings.festival_theme | default: 'valentine'
+  assign low_performance_mode = block.settings.low_performance_mode
+  assign announcement_text = block.settings.announcement_text
+  assign accent_color = block.settings.accent_color
+  assign schedule_start = block.settings.schedule_start | strip
+  assign schedule_end = block.settings.schedule_end | strip
+  assign show_banner = block.settings.show_banner
+  assign show_overlay = block.settings.show_overlay
+%}
+
+{% if enabled %}
+  {{ 'decorator.css' | asset_url | stylesheet_tag }}
+  <script
+    src="{{ 'decorator.js' | asset_url }}"
+    defer
+    data-festival-enabled="{{ enabled }}"
+    data-festival-theme="{{ festival_theme | escape }}"
+    data-festival-low-performance="{{ low_performance_mode }}"
+    data-festival-announcement="{{ announcement_text | escape }}"
+    data-festival-accent-color="{{ accent_color }}"
+    data-festival-schedule-start="{{ schedule_start | escape }}"
+    data-festival-schedule-end="{{ schedule_end | escape }}"
+    data-festival-show-banner="{{ show_banner }}"
+    data-festival-show-overlay="{{ show_overlay }}"
+  ></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Festival Decorator Embed",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable decorator",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "festival_theme",
+      "label": "Festival theme",
+      "default": "valentine",
+      "options": [
+        { "value": "valentine", "label": "Valentine" },
+        { "value": "holi", "label": "Holi" },
+        { "value": "diwali", "label": "Diwali" },
+        { "value": "christmas", "label": "Christmas" },
+        { "value": "new_year", "label": "New Year" },
+        { "value": "independence_india", "label": "Independence Day India" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "low_performance_mode",
+      "label": "Low performance mode (disable particles)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show announcement banner",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show visual overlay",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Celebrate with us!"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#e63946"
+    },
+    {
+      "type": "text",
+      "id": "schedule_start",
+      "label": "Schedule start (ISO, optional)",
+      "info": "Example: 2026-11-10T09:00:00+05:30"
+    },
+    {
+      "type": "text",
+      "id": "schedule_end",
+      "label": "Schedule end (ISO, optional)",
+      "info": "Example: 2026-11-13T23:59:00+05:30"
+    }
+  ]
+}
+{% endschema %}
